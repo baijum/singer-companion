@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Singer Companion</string>
+    <string name="app_name">Sing</string>
 
     <!-- Pitch Monitor -->
     <string name="pitch_monitor_detected_chord">Detected chord: %s</string>
@@ -38,4 +38,35 @@
     <string name="settings_about">About</string>
     <string name="settings_version">Version %s</string>
     <string name="cd_open_settings">Open settings</string>
+    <string name="cd_open_drawer">Open navigation drawer</string>
+
+    <!-- Navigation Sections -->
+    <string name="nav_section_practice">Practice</string>
+    <string name="nav_section_train">Train</string>
+    <string name="nav_section_advanced">Advanced</string>
+
+    <!-- Navigation Items — Practice -->
+    <string name="nav_pitch_monitor">Pitch Monitor</string>
+    <string name="nav_solfege_practice">Solfège Practice</string>
+    <string name="nav_scale_warmup">Scale &amp; Warm-Up</string>
+    <string name="nav_reference_tone">Reference Tone</string>
+    <string name="nav_singing_feedback">Singing Feedback</string>
+
+    <!-- Navigation Items — Train -->
+    <string name="nav_intonation_training">Intonation Training</string>
+    <string name="nav_ear_training">Ear Training</string>
+    <string name="nav_sight_singing">Sight Singing</string>
+    <string name="nav_vibrato_analysis">Vibrato Analysis</string>
+    <string name="nav_breathing_trainer">Breathing Trainer</string>
+
+    <!-- Navigation Items — Advanced -->
+    <string name="nav_recording_playback">Recording &amp; Playback</string>
+    <string name="nav_style_modes">Style Modes</string>
+    <string name="nav_accompaniment">Accompaniment</string>
+    <string name="nav_vocal_health">Vocal Health</string>
+    <string name="nav_progress_tracking">Progress Tracking</string>
+
+    <!-- Coming Soon -->
+    <string name="coming_soon_title">Coming Soon</string>
+    <string name="coming_soon_description">%s is under development and will be available in a future update.</string>
 </resources>

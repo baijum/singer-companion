@@ -6,6 +6,8 @@ Mandatory instructions for AI coding agents working on this codebase.
 
 Singer Companion is a **free, fully offline** Android app for singers who want real-time pitch feedback. A core user base includes **blind and visually impaired musicians** who rely on TalkBack. Every code change must preserve accessibility.
 
+**Origin:** This project was extracted from [Ukulele Companion](file:///Users/bmuthuka/baijum/ukulele-companion). The two projects share heritage in audio processing, accessibility patterns, and overall architecture.
+
 **Hard constraints -- never violate these:**
 - No network dependencies -- the app must remain fully offline
 - No analytics, tracking, or telemetry

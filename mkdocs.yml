@@ -1,0 +1,79 @@
+site_name: Singer Companion
+site_description: Free, offline, ad-free Android app for real-time singing pitch feedback.
+site_url: https://baijum.github.io/singer-companion/
+repo_url: https://github.com/baijum/singer-companion
+repo_name: baijum/singer-companion
+
+theme:
+  name: material
+  logo: app-icon.svg
+  favicon: app-icon.svg
+  palette:
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  font:
+    text: Roboto
+    code: Roboto Mono
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.expand
+    - toc.integrate
+    - content.code.copy
+    - content.action.edit
+    - search.suggest
+    - search.highlight
+    - search.share
+
+extra_css:
+  - css/landing.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+
+nav:
+  - Home: index.md
+  - Manual:
+      - Overview: manual/index.md
+      - Getting Started: manual/01-getting-started.md
+      - Settings: manual/02-settings.md
+  - Roadmap:
+      - Overview: spec/index.md
+      - Core Features:
+          - Real-Time Pitch Monitor: spec/01-pitch-monitor.md
+          - Solfege Practice Mode: spec/02-solfege-practice.md
+          - Scale & Warm-Up Generator: spec/03-scale-warmup.md
+          - Reference Tone / Drone: spec/04-reference-tone.md
+          - Singing Feedback: spec/05-singing-feedback.md
+      - Advanced Features:
+          - Recording & Playback: spec/06-recording-playback.md
+          - Intonation Training: spec/07-intonation-training.md
+          - Ear Training: spec/08-ear-training.md
+          - Sight Singing Trainer: spec/09-sight-singing.md
+          - Vibrato Analysis: spec/10-vibrato-analysis.md
+      - Differentiating Features:
+          - Style Modes: spec/11-style-modes.md
+          - Vocal Health Tracker: spec/12-vocal-health.md
+          - Progress Tracking: spec/13-progress-tracking.md
+          - Breathing Trainer: spec/14-breathing-trainer.md
+          - Accompaniment Mode: spec/15-accompaniment.md
+      - Utility Features: spec/16-utility.md

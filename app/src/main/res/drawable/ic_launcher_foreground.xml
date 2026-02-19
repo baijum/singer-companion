@@ -5,72 +5,85 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Ukulele body (teardrop/figure-eight shape) -->
-    <!-- Lower bout -->
+    <!-- Microphone head (capsule shape) -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M54,82 C42,82 33,74 33,63 C33,55 38,48 46,46 L46,46 C44,44 43,41 43,38 C43,31 48,26 54,26 C60,26 65,31 65,38 C65,41 64,44 62,46 C70,48 75,55 75,63 C75,74 66,82 54,82 Z" />
+        android:pathData="M42,30 A12,12 0 0 1 66,30 L66,52 L42,52 Z" />
 
-    <!-- Sound hole -->
+    <!-- Grille lines -->
     <path
-        android:fillColor="#00695C"
-        android:pathData="M54,68 m-6,0 a6,6 0,1 1,12 0 a6,6 0,1 1,-12 0" />
+        android:strokeColor="#00695C"
+        android:strokeWidth="1.5"
+        android:pathData="M44,24 L64,24" />
+    <path
+        android:strokeColor="#00695C"
+        android:strokeWidth="1.5"
+        android:pathData="M43,29 L65,29" />
+    <path
+        android:strokeColor="#00695C"
+        android:strokeWidth="1.5"
+        android:pathData="M43,35 L65,35" />
+    <path
+        android:strokeColor="#00695C"
+        android:strokeWidth="1.5"
+        android:pathData="M43,41 L65,41" />
+    <path
+        android:strokeColor="#00695C"
+        android:strokeWidth="1.5"
+        android:pathData="M43,46 L65,46" />
 
-    <!-- Neck -->
+    <!-- Handle -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M50,28 L58,28 L58,18 L50,18 Z" />
+        android:pathData="M50,52 L58,52 L58,60 L50,60 Z" />
 
-    <!-- Headstock -->
+    <!-- Holder arc -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M48,20 L60,20 L60,14 C60,12 58,10 56,10 L52,10 C50,10 48,12 48,14 Z" />
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M40,58 A14,14 0 0 0 68,58" />
 
-    <!-- Tuning pegs (left pair) -->
+    <!-- Stand -->
     <path
-        android:fillColor="#00695C"
-        android:pathData="M45,14 C45,12.9 45.9,12 47,12 C48.1,12 49,12.9 49,14 C49,15.1 48.1,16 47,16 C45.9,16 45,15.1 45,14 Z" />
-    <path
-        android:fillColor="#00695C"
-        android:pathData="M45,19 C45,17.9 45.9,17 47,17 C48.1,17 49,17.9 49,19 C49,20.1 48.1,21 47,21 C45.9,21 45,20.1 45,19 Z" />
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M54,72 L54,82" />
 
-    <!-- Tuning pegs (right pair) -->
+    <!-- Base -->
     <path
-        android:fillColor="#00695C"
-        android:pathData="M59,14 C59,12.9 59.9,12 61,12 C62.1,12 63,12.9 63,14 C63,15.1 62.1,16 61,16 C59.9,16 59,15.1 59,14 Z" />
-    <path
-        android:fillColor="#00695C"
-        android:pathData="M59,19 C59,17.9 59.9,17 61,17 C62.1,17 63,17.9 63,19 C63,20.1 62.1,21 61,21 C59.9,21 59,20.1 59,19 Z" />
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M44,82 L64,82" />
 
-    <!-- Strings (4 strings from headstock to bridge) -->
+    <!-- Sound waves (left, inner) -->
     <path
-        android:strokeColor="#00695C"
-        android:strokeWidth="0.6"
-        android:pathData="M51.5,16 L51.5,75" />
-    <path
-        android:strokeColor="#00695C"
-        android:strokeWidth="0.6"
-        android:pathData="M53.2,16 L53.2,75" />
-    <path
-        android:strokeColor="#00695C"
-        android:strokeWidth="0.6"
-        android:pathData="M54.8,16 L54.8,75" />
-    <path
-        android:strokeColor="#00695C"
-        android:strokeWidth="0.6"
-        android:pathData="M56.5,16 L56.5,75" />
+        android:strokeColor="#FF7043"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M38,29 A6,6 0 0 0 38,41" />
 
-    <!-- Bridge -->
+    <!-- Sound waves (left, outer) -->
     <path
-        android:fillColor="#00695C"
-        android:pathData="M49,75 L59,75 L59,76.5 L49,76.5 Z" />
+        android:strokeColor="#FF7043"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M34,26 A9,9 0 0 0 34,44" />
 
-    <!-- Fret dots on body (chord fingering dots) -->
+    <!-- Sound waves (right, inner) -->
     <path
-        android:fillColor="#FF7043"
-        android:pathData="M51.5,34 m-1.5,0 a1.5,1.5 0,1 1,3 0 a1.5,1.5 0,1 1,-3 0" />
+        android:strokeColor="#FF7043"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M70,29 A6,6 0 0 1 70,41" />
+
+    <!-- Sound waves (right, outer) -->
     <path
-        android:fillColor="#FF7043"
-        android:pathData="M56.5,30 m-1.5,0 a1.5,1.5 0,1 1,3 0 a1.5,1.5 0,1 1,-3 0" />
+        android:strokeColor="#FF7043"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M74,26 A9,9 0 0 1 74,44" />
 
 </vector>
