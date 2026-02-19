@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Singer Companion</string>
+
+    <!-- Pitch Monitor -->
+    <string name="pitch_monitor_detected_chord">Detected chord: %s</string>
+    <string name="pitch_monitor_current_note">Current note: %s</string>
+    <string name="pitch_monitor_visualization">Pitch visualization showing pitch over time</string>
+    <string name="pitch_monitor_start">Start</string>
+    <string name="pitch_monitor_arpeggio_label">arpeggio</string>
+    <string name="cd_stop_listening">Stop listening</string>
+    <string name="cd_start_listening">Start listening</string>
+    <string name="action_stop">Stop</string>
+    <string name="label_none">None</string>
+
+    <!-- Mic Permission -->
+    <string name="mic_permission_title">Microphone access needed</string>
+    <string name="mic_permission_message">Singer Companion needs microphone access to detect your pitch in real time.</string>
+    <string name="mic_permission_allow">Grant permission</string>
+    <string name="mic_permission_denied_title">Microphone permission denied</string>
+    <string name="mic_permission_denied_message">To use pitch detection, please enable microphone access in your device settings.</string>
+    <string name="mic_permission_open_settings">Open settings</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_singer">Singer</string>
+    <string name="settings_use_solfege">Use solfège names</string>
+    <string name="settings_use_solfege_desc">Show Do, Re, Mi instead of C, D, E</string>
+    <string name="settings_tuner">Tuner</string>
+    <string name="settings_a4_reference">A4 reference frequency</string>
+    <string name="settings_pitch_monitor">Pitch Monitor</string>
+    <string name="settings_noise_gate_sensitivity">Noise gate sensitivity</string>
+    <string name="settings_noise_gate_desc">Controls how much background noise is filtered. Lower values ignore more noise; higher values pick up quieter sounds.</string>
+
+    <!-- About -->
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %s</string>
+    <string name="cd_open_settings">Open settings</string>
+</resources>
