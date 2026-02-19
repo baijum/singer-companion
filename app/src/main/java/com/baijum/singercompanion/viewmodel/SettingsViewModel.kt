@@ -9,6 +9,7 @@ import com.baijum.singercompanion.data.PitchMonitorSettings
 import com.baijum.singercompanion.data.SingerSettings
 import com.baijum.singercompanion.data.ThemeMode
 import com.baijum.singercompanion.data.TunerSettings
+import com.baijum.singercompanion.domain.StyleMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -47,6 +48,23 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun updateStyleMode(mode: StyleMode) {
+        _settings.update { current ->
+            current.copy(styleMode = mode).also { saveSettings(it) }
+        }
+    }
+
+    fun updateLatencyCompensation(ms: Int) {
+        _settings.update { current ->
+            current.copy(
+                latencyCompensationMs = ms.coerceIn(
+                    AppSettings.MIN_LATENCY_MS,
+                    AppSettings.MAX_LATENCY_MS,
+                ),
+            ).also { saveSettings(it) }
+        }
+    }
+
     fun exportSettings(): AppSettings = _settings.value
 
     private fun saveSettings(s: AppSettings) {
@@ -55,11 +73,19 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             .putFloat(KEY_A4_REFERENCE, s.tuner.a4Reference)
             .putFloat(KEY_NOISE_GATE_SENSITIVITY, s.pitchMonitor.noiseGateSensitivity)
             .putBoolean(KEY_USE_SOLFEGE, s.singer.useSolfege)
+            .putString(KEY_STYLE_MODE, s.styleMode.name)
+            .putInt(KEY_LATENCY_COMPENSATION, s.latencyCompensationMs)
             .apply()
     }
 
     private fun loadSettings(): AppSettings {
         if (!prefs.contains(KEY_THEME_MODE)) return AppSettings()
+
+        val styleMode = try {
+            StyleMode.valueOf(prefs.getString(KEY_STYLE_MODE, StyleMode.POP.name)!!)
+        } catch (_: Exception) {
+            StyleMode.POP
+        }
 
         return AppSettings(
             display = DisplaySettings(
@@ -78,6 +104,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             singer = SingerSettings(
                 useSolfege = prefs.getBoolean(KEY_USE_SOLFEGE, false),
             ),
+            styleMode = styleMode,
+            latencyCompensationMs = prefs.getInt(KEY_LATENCY_COMPENSATION, 0),
         )
     }
 
@@ -87,5 +115,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         private const val KEY_A4_REFERENCE = "a4_reference"
         private const val KEY_NOISE_GATE_SENSITIVITY = "noise_gate_sensitivity"
         private const val KEY_USE_SOLFEGE = "use_solfege"
+        private const val KEY_STYLE_MODE = "style_mode"
+        private const val KEY_LATENCY_COMPENSATION = "latency_compensation_ms"
     }
 }

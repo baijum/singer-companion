@@ -1,5 +1,7 @@
 package com.baijum.singercompanion.data
 
+import com.baijum.singercompanion.domain.StyleMode
+
 enum class ThemeMode(val label: String) {
     LIGHT("Light"),
     DARK("Dark"),
@@ -51,4 +53,11 @@ data class AppSettings(
     val pitchMonitor: PitchMonitorSettings = PitchMonitorSettings(),
     val tuner: TunerSettings = TunerSettings(),
     val singer: SingerSettings = SingerSettings(),
-)
+    val styleMode: StyleMode = StyleMode.POP,
+    val latencyCompensationMs: Int = 0,
+) {
+    companion object {
+        const val MIN_LATENCY_MS = 0
+        const val MAX_LATENCY_MS = 300
+    }
+}

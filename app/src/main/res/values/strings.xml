@@ -66,6 +66,96 @@
     <string name="nav_vocal_health">Vocal Health</string>
     <string name="nav_progress_tracking">Progress Tracking</string>
 
+    <!-- Singing Feedback -->
+    <string name="feedback_empty_title">No session data</string>
+    <string name="feedback_empty_message">Start a pitch monitoring session to see feedback</string>
+    <string name="feedback_collecting">Listening…</string>
+    <string name="feedback_collecting_desc">Collecting pitch data, %d frames so far</string>
+    <string name="feedback_frames_collected">%d frames collected</string>
+    <string name="feedback_stop_session">Stop session</string>
+    <string name="feedback_clear">Clear results</string>
+    <string name="feedback_tier_desc">Score: %s</string>
+    <string name="feedback_accuracy_title">Accuracy</string>
+    <string name="feedback_accuracy_desc">Accuracy %s percent, average offset %s cents</string>
+    <string name="feedback_avg_cents">Avg. offset: %s cents</string>
+    <string name="feedback_stability_title">Stability</string>
+    <string name="feedback_stability_desc">Pitch stability %s percent</string>
+    <string name="feedback_range_title">Vocal Range</string>
+    <string name="feedback_range_desc">Vocal range: %s</string>
+    <string name="feedback_no_range">No range detected</string>
+    <string name="feedback_duration_title">Duration</string>
+    <string name="feedback_duration_desc">Session duration %s, %d voiced frames</string>
+    <string name="feedback_voiced_frames">%d voiced pitch frames</string>
+
+    <!-- Solfège Practice -->
+    <string name="solfege_select_key">Select key</string>
+    <string name="solfege_key_chip_desc">Key of %s</string>
+    <string name="solfege_scale_type">Scale type</string>
+    <string name="solfege_fixed_do">Fixed Do</string>
+    <string name="solfege_movable_do">Movable Do</string>
+    <string name="solfege_sing_this">Sing this</string>
+    <string name="solfege_target_desc">Target: %s, note %s</string>
+    <string name="solfege_previous_degree">Previous degree</string>
+    <string name="solfege_next_degree">Next degree</string>
+    <string name="solfege_degree_position">%d of %d</string>
+    <string name="solfege_start_listening">Listen</string>
+    <string name="solfege_scale_ladder">Scale ladder</string>
+    <string name="solfege_ladder_item_desc">%s, degree %d, accuracy %s</string>
+    <string name="solfege_accuracy_summary">Accuracy per degree</string>
+    <string name="solfege_accuracy_summary_desc">Accuracy summary: %s</string>
+    <string name="solfege_sharp">Sharp</string>
+    <string name="solfege_flat">Flat</string>
+    <string name="solfege_in_tune">In tune</string>
+    <string name="solfege_cents_desc">%s cents, %s</string>
+    <string name="solfege_cents_label">cents</string>
+
+    <!-- Intonation Training -->
+    <string name="intonation_target_desc">Target note: %s</string>
+    <string name="intonation_no_target">No target note</string>
+    <string name="intonation_score_desc">Score %d, streak %d, best streak %d</string>
+    <string name="intonation_score">Score</string>
+    <string name="intonation_streak">Streak</string>
+    <string name="intonation_best">Best</string>
+    <string name="intonation_completed">Done</string>
+    <string name="intonation_difficulty">Difficulty</string>
+    <string name="intonation_start">Start</string>
+
+    <!-- Vibrato Analysis -->
+    <string name="vibrato_start">Start</string>
+    <string name="vibrato_waveform_active">Vibrato waveform showing cents deviation over the last 2 seconds</string>
+    <string name="vibrato_waveform_idle">Vibrato waveform. Press Start to begin listening.</string>
+    <string name="vibrato_status_waiting">Waiting…</string>
+    <string name="vibrato_status_detected">Vibrato detected</string>
+    <string name="vibrato_status_unstable">Unstable vibrato</string>
+    <string name="vibrato_status_none">No vibrato</string>
+    <string name="vibrato_status_desc">Vibrato status: %s</string>
+    <string name="vibrato_rate_title">Rate</string>
+    <string name="vibrato_rate_desc">Vibrato rate: %s</string>
+    <string name="vibrato_rate_ideal">Ideal: 5.5–6.5 Hz</string>
+    <string name="vibrato_extent_title">Extent</string>
+    <string name="vibrato_extent_desc">Vibrato extent: %s</string>
+    <string name="vibrato_extent_typical">Typical: 50–100 cents</string>
+    <string name="vibrato_consistency_title">Consistency</string>
+    <string name="vibrato_consistency_desc">Vibrato consistency: %s</string>
+    <string name="vibrato_reference_note">Classical vibrato: 5.5–6.5 Hz rate, 50–100 cents extent. Pop/jazz vibrato varies widely.</string>
+
+    <!-- Style Modes -->
+    <string name="style_modes_select">Select Style</string>
+    <string name="style_modes_notation">Notation System</string>
+    <string name="style_modes_pitch_tolerance">Pitch Tolerance</string>
+    <string name="style_modes_cents_value">±%d cents</string>
+    <string name="style_modes_vibrato_range">Vibrato Range</string>
+    <string name="style_modes_hz_range">%.1f–%.1f Hz</string>
+    <string name="style_modes_raga_list">Raga Reference</string>
+    <string name="style_modes_thaat">Thaat: %s</string>
+
+    <!-- Settings — Utility -->
+    <string name="settings_utility">Utility</string>
+    <string name="settings_latency_compensation">Latency compensation</string>
+    <string name="settings_latency_value">%d ms</string>
+    <string name="settings_latency_desc">Compensate for audio latency between mic input and playback. Increase if feedback feels delayed.</string>
+    <string name="settings_export_sessions">Export session data (CSV)</string>
+
     <!-- Coming Soon -->
     <string name="coming_soon_title">Coming Soon</string>
     <string name="coming_soon_description">%s is under development and will be available in a future update.</string>

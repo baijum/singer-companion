@@ -41,6 +41,8 @@ class MainActivity : AppCompatActivity() {
                     onTunerSettingsChange = { settingsViewModel.updateTuner { it } },
                     onPitchMonitorSettingsChange = { settingsViewModel.updatePitchMonitor { it } },
                     onSingerSettingsChange = { settingsViewModel.updateSinger { it } },
+                    onLatencyChange = { settingsViewModel.updateLatencyCompensation(it) },
+                    onExportSessions = { /* TODO: wire CSV export via share sheet */ },
                 )
             }
         }

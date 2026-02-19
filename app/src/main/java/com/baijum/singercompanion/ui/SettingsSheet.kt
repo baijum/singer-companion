@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -29,6 +30,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.baijum.singercompanion.R
+import com.baijum.singercompanion.data.AppSettings
 import com.baijum.singercompanion.data.DisplaySettings
 import com.baijum.singercompanion.data.PitchMonitorSettings
 import com.baijum.singercompanion.data.SingerSettings
@@ -46,6 +48,9 @@ fun SettingsSheet(
     onPitchMonitorSettingsChange: (PitchMonitorSettings) -> Unit,
     singerSettings: SingerSettings,
     onSingerSettingsChange: (SingerSettings) -> Unit,
+    latencyCompensationMs: Int = 0,
+    onLatencyChange: (Int) -> Unit = {},
+    onExportSessions: () -> Unit = {},
     versionName: String = "",
     onDismiss: () -> Unit,
 ) {
@@ -94,6 +99,14 @@ fun SettingsSheet(
             PitchMonitorSection(
                 settings = pitchMonitorSettings,
                 onSettingsChange = onPitchMonitorSettingsChange,
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+            HorizontalDivider()
+            UtilitySection(
+                latencyMs = latencyCompensationMs,
+                onLatencyChange = onLatencyChange,
+                onExportSessions = onExportSessions,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -195,6 +208,36 @@ private fun PitchMonitorSection(
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+}
+
+@Composable
+private fun UtilitySection(
+    latencyMs: Int,
+    onLatencyChange: (Int) -> Unit,
+    onExportSessions: () -> Unit,
+) {
+    SectionHeader(stringResource(R.string.settings_utility))
+    SettingsSlider(
+        label = stringResource(R.string.settings_latency_compensation),
+        value = latencyMs.toFloat(),
+        valueRange = AppSettings.MIN_LATENCY_MS.toFloat()..AppSettings.MAX_LATENCY_MS.toFloat(),
+        valueLabel = stringResource(R.string.settings_latency_value, latencyMs),
+        enabled = true,
+        onValueChange = { onLatencyChange(it.toInt()) },
+    )
+    Spacer(modifier = Modifier.height(4.dp))
+    Text(
+        text = stringResource(R.string.settings_latency_desc),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(modifier = Modifier.height(12.dp))
+    Button(
+        onClick = onExportSessions,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(text = stringResource(R.string.settings_export_sessions))
+    }
 }
 
 @Composable

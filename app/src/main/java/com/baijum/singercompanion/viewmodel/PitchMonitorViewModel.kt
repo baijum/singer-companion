@@ -48,6 +48,12 @@ data class PitchMonitorUiState(
     /** Display name of the current note (e.g. "A4"), or null if silent. */
     val currentNote: String? = null,
 
+    /** Cents deviation from the nearest note (-50 to +50), or null if silent. */
+    val currentCentsDeviation: Double? = null,
+
+    /** Detected frequency in Hz, or null if silent. */
+    val currentFrequencyHz: Double? = null,
+
     /** Name of the detected chord (e.g. "C", "Am7"), or null if none. */
     val detectedChord: String? = null,
 
@@ -412,6 +418,8 @@ class PitchMonitorViewModel : ViewModel() {
 
         val midiNote: Float?
         val currentNote: String?
+        val currentCentsDeviation: Double?
+        val currentFrequencyHz: Double?
 
         if (pitchResult != null) {
             // Track for next frame's continuity constraint.
@@ -430,11 +438,15 @@ class PitchMonitorViewModel : ViewModel() {
             // Get note name for display
             val noteInfo = TunerNoteMapper.mapFrequency(smoothedHz)
             currentNote = noteInfo?.let { "${it.noteName}${it.octave}" }
+            currentCentsDeviation = noteInfo?.centsDeviation
+            currentFrequencyHz = smoothedHz
         } else {
             previousFrequency = null
             recentFrequencies.clear()
             midiNote = null
             currentNote = null
+            currentCentsDeviation = null
+            currentFrequencyHz = null
         }
 
         val newPoint = PitchPoint(timestampMs = now, midiNote = midiNote)
@@ -560,6 +572,8 @@ class PitchMonitorViewModel : ViewModel() {
             current.copy(
                 pitchHistory = trimmed + newPoint,
                 currentNote = currentNote,
+                currentCentsDeviation = currentCentsDeviation,
+                currentFrequencyHz = currentFrequencyHz,
                 detectedChord = finalChord,
                 detectedChordNotes = finalChordNotes,
                 chordConfidence = if (finalChord != null) lastChordConfidence else 0f,
